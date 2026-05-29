@@ -20,8 +20,6 @@ import com.simibubi.create.foundation.collision.*;
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mixin(targets = "com.simibubi.create.foundation.collision.ContinuousOBBCollider$ContinuousSeparationManifold")
 public class mfaxismixin {
-    // Directly reference a slf4j logger
-    public final Logger LOGGER = LogUtils.getLogger();
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
     @Shadow
     Vec3 axis;
@@ -33,14 +31,11 @@ public class mfaxismixin {
     private void sepcheckreset(CallbackInfo ci) {
         this.axis = Vec3.ZERO;
         this.normalAxis = Vec3.ZERO;
-        LOGGER.info("reset");
     }
     @Inject(method = "separate", at = @At("HEAD"), cancellable = true)
     private void sepcheckseparate(CallbackInfoReturnable<Boolean> cir) {
-        LOGGER.info("separate");
         if (this.axis == null)
         {
-            LOGGER.info("null");
             this.axis = Vec3.ZERO;
             this.normalAxis = Vec3.ZERO;
             cir.setReturnValue(false);
